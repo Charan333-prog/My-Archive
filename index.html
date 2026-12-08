@@ -1,0 +1,277 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Archive</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <h1>MY ARCHIVE</h1>
+        <p>Your personal space for everything important.</p>
+    </header>
+
+    <!-- NAVIGATION -->
+    <nav>
+        <ul>
+            <li><a href="#dashboard">Dashboard</a></li>
+            <li><a href="#certificates">Certificates</a></li>
+            <li><a href="#documents">Documents</a></li>
+            <li><a href="#notes">Notes</a></li>
+            <li><a href="#links">Important Links</a></li>
+        </ul>
+    </nav>
+
+    <main>
+
+        <!-- DASHBOARD SECTION -->
+        <section id="dashboard">
+
+            <h2>Welcome to My-Archive!</h2>
+            <p>Keep all your important things organized in one place.</p>
+
+            <h3>Archive Overview</h3>
+
+            <div class="dashboard-cards">
+
+                <div class="stat-card">
+                    <h4>Total Certificates</h4>
+                    <p id="certificate-count">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h4>Total Documents</h4>
+                    <p id="document-count">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h4>Total Notes</h4>
+                    <p id="note-count">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h4>Important Links</h4>
+                    <p id="link-count">0</p>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- CERTIFICATES SECTION -->
+        <section id="certificates">
+
+            <h2>My Certificates</h2>
+            <p>Store and manage all your certificates.</p>
+
+            <h3>Add a New Certificate</h3>
+
+            <form>
+
+                <label for="certificate-name">Certificate Name:</label>
+                <input type="text" id="certificate-name"
+                    placeholder="Enter certificate name">
+
+                <label for="certificate-issuer">Issued By:</label>
+                <input type="text" id="certificate-issuer"
+                    placeholder="Enter organization name">
+
+                <label for="certificate-date">Date Received:</label>
+                <input type="date" id="certificate-date">
+
+                <label for="certificate-file">Upload Certificate:</label>
+                <input type="file" id="certificate-file"
+                    accept=".pdf,.jpg,.jpeg,.png">
+
+                <button type="submit">Add Certificate</button>
+
+            </form>
+
+            <div id="certificate-list"></div>
+
+        </section>
+
+
+        <!-- DOCUMENTS SECTION -->
+        <section id="documents">
+
+            <h2>My Documents</h2>
+            <p>Keep your important documents organized.</p>
+
+            <h3>Add a New Document</h3>
+
+            <form>
+
+                <label for="document-name">Document Name:</label>
+                <input type="text" id="document-name"
+                    placeholder="Enter document name">
+
+                <label for="document-category">Document Category:</label>
+
+                <select id="document-category">
+                    <option value="">Select Category</option>
+                    <option value="personal">Personal</option>
+                    <option value="academic">Academic</option>
+                    <option value="professional">Professional</option>
+                    <option value="other">Other</option>
+                </select>
+
+                <label for="document-file">Upload Document:</label>
+                <input type="file" id="document-file"
+                    accept=".pdf,.doc,.docx,.jpg,.jpeg,.png">
+
+                <button type="submit">Add Document</button>
+
+            </form>
+
+            <div id="document-list"></div>
+
+        </section>
+
+
+        <!-- NOTES SECTION -->
+        <section id="notes">
+
+            <h2>My Notes</h2>
+            <p>Write down your thoughts, ideas and important information.</p>
+
+            <h3>Create a New Note</h3>
+
+            <form>
+
+                <label for="note-title">Note Title:</label>
+                <input type="text" id="note-title"
+                    placeholder="Enter note title">
+
+                <label for="note-category">Note Category:</label>
+
+                <select id="note-category">
+                    <option value="">Select Category</option>
+                    <option value="personal">Personal</option>
+                    <option value="study">Study</option>
+                    <option value="work">Work</option>
+                    <option value="ideas">Ideas</option>
+                    <option value="other">Other</option>
+                </select>
+
+                <label for="note-content">Write Your Note:</label>
+
+                <textarea id="note-content" rows="8"
+                    placeholder="Start writing your note here..."></textarea>
+
+                <button type="submit">Save Note</button>
+
+            </form>
+
+            <div id="note-list"></div>
+
+        </section>
+
+
+        <!-- IMPORTANT LINKS SECTION -->
+        <section id="links">
+
+            <h2>Important Links</h2>
+            <p>Save your frequently used websites and useful links.</p>
+
+            <h3>Add a New Link</h3>
+
+            <form>
+
+                <label for="link-name">Link Name:</label>
+                <input type="text" id="link-name"
+                    placeholder="Enter website name">
+
+                <label for="link-url">Website URL:</label>
+                <input type="url" id="link-url"
+                    placeholder="https://example.com">
+
+                <label for="link-category">Link Category:</label>
+
+                <select id="link-category">
+                    <option value="">Select Category</option>
+                    <option value="education">Education</option>
+                    <option value="work">Work</option>
+                    <option value="personal">Personal</option>
+                    <option value="other">Other</option>
+                </select>
+
+                <button type="submit">Save Link</button>
+
+            </form>
+
+            <div id="link-list"></div>
+
+        </section>
+
+
+        <!-- SEARCH SECTION -->
+        <section id="search">
+
+            <h2>Search My Archive</h2>
+            <p>Find your certificates, documents, notes and links.</p>
+
+            <form id="search-form">
+
+                <label for="archive-search">Search:</label>
+
+                <input
+                    type="search"
+                    id="archive-search"
+                    placeholder="Search by title, category, issuer or content..."
+                >
+
+                <button type="submit">Search</button>
+
+            </form>
+
+            <div id="search-results"></div>
+
+        </section>
+
+
+        <!-- BACKUP AND EXPORT SECTION -->
+        <section id="backup">
+
+            <h2>Backup &amp; Export</h2>
+            <p>Keep a backup of your important archive data.</p>
+
+            <h3>Export Your Archive</h3>
+            <p>Download all your saved notes, links and document details.</p>
+
+            <button type="button">Export Backup</button>
+
+            <h3>Import Existing Backup</h3>
+            <p>Restore your archive using a previously downloaded backup.</p>
+
+            <label for="backup-file">Choose Backup File:</label>
+            <input type="file" id="backup-file" accept=".json">
+
+            <button type="button">Import Backup</button>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <p>&copy; 2026 My Archive. All rights reserved.</p>
+        <p>Your personal space for everything important.</p>
+        <a href="#dashboard">Back to Top</a>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="script.js"></script>
+
+</body>
+</html>
