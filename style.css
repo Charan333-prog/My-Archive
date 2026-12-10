@@ -78,6 +78,9 @@ nav ul {
 }
 
 nav ul li a {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
     text-decoration: none;
     color: var(--white);
     font-size: 16px;
@@ -114,6 +117,69 @@ nav ul li a:hover {
     font-size: 22px;
     margin-bottom: 20px;
     color: var(--white);
+}
+
+#global-search {
+    margin: 24px 0;
+    padding: 22px;
+    border-radius: 10px;
+    background-color: var(--white);
+    color: var(--navy-blue);
+}
+
+#global-search h3 {
+    margin-bottom: 10px;
+    color: var(--navy-blue);
+}
+
+#global-search label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+#global-search-input {
+    width: 100%;
+    min-height: 44px;
+    min-height: 48px;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font: inherit;
+}
+
+#global-search-results {
+    margin-top: 12px;
+}
+
+.search-result-group {
+    margin-top: 14px;
+}
+
+.search-result-group h4 {
+    margin-bottom: 6px;
+    color: var(--dark-green);
+}
+
+.search-result-group ul {
+    list-style: none;
+}
+
+.search-result-group a {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    color: var(--dark-green);
+    overflow-wrap: anywhere;
+    scroll-margin-top: 16px;
+}
+
+.search-result-group a:hover {
+    color: var(--orange);
+}
+
+.search-error {
+    color: #a32020;
 }
 
 
@@ -180,14 +246,18 @@ nav ul li a:hover {
 }
 
 #certificates input,
+#certificates textarea,
 #documents input,
 #documents select,
+#documents textarea,
 #notes input,
 #notes select,
 #notes textarea,
 #links input,
+#links textarea,
 #links select {
     width: 100%;
+    min-height: 44px;
     padding: 14px;
     margin-bottom: 12px;
     border: 1px solid var(--border);
@@ -198,6 +268,60 @@ nav ul li a:hover {
 
 #notes textarea {
     resize: vertical;
+}
+
+#certificates textarea,
+#documents textarea {
+    resize: vertical;
+}
+
+.dashboard-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.dashboard-profile p {
+    margin: 0;
+}
+
+#dashboard-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+#certificates-message,
+#documents-message {
+    margin-top: 12px;
+}
+
+#certificates-message.error,
+#documents-message.error {
+    color: #a32020;
+}
+
+.archive-record {
+    background-color: var(--light-bg);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--orange);
+    border-radius: 8px;
+    padding: 18px;
+    overflow-wrap: anywhere;
+}
+
+.record-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.record-actions button:disabled,
+button:disabled {
+    cursor: wait;
+    opacity: 0.65;
 }
 
 #certificates button,
@@ -215,6 +339,7 @@ nav ul li a:hover {
     font-size: 15px;
     font-weight: bold;
     width: fit-content;
+    min-height: 44px;
     transition: background-color 0.2s ease;
 }
 
@@ -295,6 +420,8 @@ nav ul li a:hover {
 
 #certificate-list > div,
 #document-list > div,
+#certificate-list > article,
+#document-list > article,
 #note-list > div,
 #link-list > div {
     background-color: var(--light-bg);
@@ -307,6 +434,8 @@ nav ul li a:hover {
 
 #certificate-list h4,
 #document-list h4,
+#certificate-list article h4,
+#document-list article h4,
 #note-list h4,
 #link-list h4 {
     color: var(--navy-blue);
@@ -359,6 +488,41 @@ nav ul li a:hover {
 #backup input {
     margin: 10px 0;
     color: var(--navy-blue);
+}
+
+.empty-state {
+    grid-column: 1 / -1;
+    padding: 18px;
+    border-radius: 8px;
+    background-color: var(--light-bg);
+}
+
+.header-sign-out {
+    min-height: 44px;
+    padding: 10px 16px;
+    border: 0;
+    border-radius: 6px;
+    background-color: var(--orange);
+    color: var(--white);
+    font: inherit;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.header-sign-out:hover {
+    background-color: var(--navy-blue);
+}
+
+.header-sign-out[hidden] {
+    display: none;
+}
+
+.header-account-message {
+    color: var(--white);
+}
+
+.header-account-message:empty {
+    display: none;
 }
 
 
@@ -424,6 +588,30 @@ footer a:hover {
         gap: 15px;
     }
 
+    nav ul li a {
+        font-size: 15px;
+    }
+
+    #global-search {
+        padding: 16px;
+    }
+
+    #certificates input,
+    #certificates textarea,
+    #documents input,
+    #documents select,
+    #documents textarea,
+    #notes input,
+    #notes select,
+    #notes textarea,
+    #links input,
+    #links textarea,
+    #links select,
+    #backup input,
+    button {
+        font-size: 16px;
+    }
+
     .dashboard-cards {
         grid-template-columns: 1fr;
     }
@@ -473,4 +661,408 @@ footer a:hover {
 #search-results p {
     color: var(--navy-blue);
     margin-bottom: 8px;
+}
+
+.record-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+/* LOGIN PAGE */
+
+.login-page {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+}
+
+.login-shell {
+    width: min(100%, 560px);
+}
+
+.login-brand {
+    margin-bottom: 24px;
+    text-align: center;
+}
+
+.login-brand a {
+    color: var(--orange);
+    font-size: 30px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-decoration: none;
+}
+
+.login-brand p {
+    color: var(--white);
+}
+
+.login-card {
+    background-color: var(--white);
+    color: var(--navy-blue);
+    padding: 38px;
+    border-radius: 12px;
+    box-shadow: 0 16px 40px rgb(0 0 0 / 18%);
+}
+
+.login-card h1 {
+    color: var(--navy-blue);
+    font-size: 28px;
+    margin-bottom: 4px;
+}
+
+.login-intro {
+    margin-bottom: 24px;
+}
+
+.google-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background-color: var(--white);
+    color: var(--navy-blue);
+    font: inherit;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.google-button:hover {
+    background-color: var(--light-bg);
+    border-color: var(--dark-green);
+}
+
+.google-button:focus-visible {
+    outline: 2px solid var(--orange);
+    outline-offset: 2px;
+}
+
+.google-mark {
+    color: #4285F4;
+    font-size: 19px;
+    font-weight: bold;
+    line-height: 1;
+}
+
+.login-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 20px 0;
+    color: #65756F;
+    font-size: 12px;
+    text-transform: uppercase;
+}
+
+.login-divider::before,
+.login-divider::after {
+    flex: 1;
+    height: 1px;
+    background-color: var(--border);
+    content: "";
+}
+
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.login-form label {
+    font-weight: bold;
+}
+
+.login-form input[type="email"],
+.login-form input[type="password"] {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font: inherit;
+}
+
+.login-form input:focus {
+    outline: 2px solid var(--orange);
+    outline-offset: 2px;
+}
+
+.login-options {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 4px 0 10px;
+}
+
+.login-options label {
+    font-weight: normal;
+}
+
+.login-button {
+    width: 100%;
+    min-height: 44px;
+    padding: 13px;
+    border: 0;
+    border-radius: 6px;
+    background-color: var(--orange);
+    color: var(--white);
+    font: inherit;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.login-button:hover {
+    background-color: var(--navy-blue);
+}
+
+.login-message {
+    min-height: 1.6em;
+    margin-top: 14px;
+    color: var(--navy-blue);
+    font-size: 14px;
+}
+
+.login-back {
+    margin-top: 22px;
+    text-align: center;
+}
+
+.login-back a {
+    color: var(--orange);
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.login-back a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+    .login-card {
+        padding: 28px 22px;
+    }
+}
+
+/* PROFILE */
+
+.site-header {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 100px;
+}
+
+.header-account-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.profile-link {
+    display: grid;
+    width: 44px;
+    height: 44px;
+    place-items: center;
+    border: 1px solid rgb(255 255 255 / 45%);
+    border-radius: 50%;
+    color: var(--white);
+    transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.profile-link:hover {
+    background-color: var(--orange);
+    color: var(--white);
+}
+
+.profile-link:focus-visible {
+    outline: 2px solid var(--orange);
+    outline-offset: 3px;
+}
+
+.profile-link svg {
+    width: 23px;
+    height: 23px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.8;
+}
+
+.profile-main {
+    width: min(100%, 720px);
+    margin: 0 auto;
+}
+
+.auth-status {
+    width: min(calc(100% - 60px), 720px);
+    margin: 30px auto;
+    padding: 18px;
+    border-radius: 8px;
+    background-color: var(--white);
+    color: var(--navy-blue);
+    text-align: center;
+}
+
+.auth-status[hidden] {
+    display: none;
+}
+
+.header-account-message {
+    flex-basis: 100%;
+    text-align: right;
+}
+
+.profile-card {
+    padding: 36px;
+    border-radius: 12px;
+    background-color: var(--white);
+    color: var(--navy-blue);
+    box-shadow: 0 16px 40px rgb(0 0 0 / 18%);
+}
+
+.profile-identity {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.profile-avatar {
+    display: grid;
+    flex: 0 0 72px;
+    width: 72px;
+    height: 72px;
+    place-items: center;
+    border-radius: 50%;
+    background-color: var(--dark-green);
+    color: var(--white);
+    font-size: 30px;
+    font-weight: bold;
+}
+
+.profile-avatar[hidden],
+.profile-photo[hidden] {
+    display: none;
+}
+
+.profile-photo {
+    flex: 0 0 72px;
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.profile-identity h1 {
+    color: var(--navy-blue);
+    font-size: 28px;
+}
+
+.profile-identity p {
+    overflow-wrap: anywhere;
+}
+
+.profile-details {
+    border-top: 1px solid var(--border);
+}
+
+.profile-details div {
+    display: grid;
+    grid-template-columns: minmax(130px, 1fr) 2fr;
+    gap: 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.profile-details dt {
+    color: var(--dark-green);
+    font-weight: bold;
+}
+
+.profile-details dd {
+    overflow-wrap: anywhere;
+}
+
+.profile-message {
+    min-height: 1.6em;
+    margin-top: 16px;
+    color: var(--navy-blue);
+}
+
+.profile-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.profile-actions a,
+.profile-actions button {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 18px;
+    border: 0;
+    border-radius: 6px;
+    background-color: var(--orange);
+    color: var(--white);
+    font: inherit;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.profile-actions [hidden] {
+    display: none;
+}
+
+.profile-actions a:hover,
+.profile-actions button:hover {
+    background-color: var(--navy-blue);
+}
+
+.profile-actions button:disabled {
+    cursor: wait;
+    opacity: 0.7;
+}
+
+@media (max-width: 600px) {
+    .site-header {
+        flex-wrap: wrap;
+        padding: 20px;
+    }
+
+    .profile-link {
+        width: 40px;
+        height: 40px;
+    }
+
+    .header-account-actions {
+        margin-left: auto;
+    }
+
+    .header-account-message {
+        text-align: left;
+    }
+
+    .profile-card {
+        padding: 24px 20px;
+    }
+
+    .profile-details div {
+        grid-template-columns: 1fr;
+        gap: 4px;
+    }
 }

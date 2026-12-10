@@ -12,15 +12,28 @@
 <body>
 
     <!-- HEADER -->
-    <header>
-        <h1>MY ARCHIVE</h1>
-        <p>Your personal space for everything important.</p>
+    <header class="site-header">
+        <div>
+            <h1>MY ARCHIVE</h1>
+            <p>Your personal space for everything important.</p>
+        </div>
+        <div class="header-account-actions">
+            <a class="profile-link" href="profile.html" aria-label="View your profile" title="Profile">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <circle cx="12" cy="8" r="4"></circle>
+                    <path d="M4.5 21a7.5 7.5 0 0 1 15 0"></path>
+                </svg>
+            </a>
+            <button id="archive-sign-out-button" class="header-sign-out" type="button" hidden>Sign out</button>
+        </div>
+        <span id="archive-account-message" class="header-account-message" role="status" aria-live="polite"></span>
     </header>
 
     <!-- NAVIGATION -->
     <nav>
         <ul>
             <li><a href="#dashboard">Dashboard</a></li>
+            <li><a href="#global-search">Search</a></li>
             <li><a href="#certificates">Certificates</a></li>
             <li><a href="#documents">Documents</a></li>
             <li><a href="#notes">Notes</a></li>
@@ -28,13 +41,27 @@
         </ul>
     </nav>
 
-    <main>
+    <p id="auth-status" class="auth-status" role="status">Checking your session...</p>
+
+    <main id="archive-main" hidden>
 
         <!-- DASHBOARD SECTION -->
         <section id="dashboard">
 
-            <h2>Welcome to My-Archive!</h2>
+            <h2 id="dashboard-welcome">Welcome to My-Archive!</h2>
             <p>Keep all your important things organized in one place.</p>
+            <div class="dashboard-profile">
+                <img id="dashboard-avatar" alt="" hidden>
+                <p>Signed in as <span id="dashboard-user-name">Loading profile...</span></p>
+            </div>
+
+            <section id="global-search" aria-labelledby="global-search-heading">
+                <h3 id="global-search-heading">Search your archive</h3>
+                <label for="global-search-input">Search notes, links, documents, and certificates</label>
+                <input id="global-search-input" type="search" autocomplete="off"
+                    placeholder="Start typing to search...">
+                <div id="global-search-results" role="status" aria-live="polite">No results</div>
+            </section>
 
             <h3>Archive Overview</h3>
 
@@ -61,6 +88,7 @@
                 </div>
 
             </div>
+            <p id="dashboard-status" role="status" aria-live="polite"></p>
         </section>
 
 
@@ -72,27 +100,40 @@
 
             <h3>Add a New Certificate</h3>
 
-            <form>
+            <form id="certificate-form">
 
                 <label for="certificate-name">Certificate Name:</label>
                 <input type="text" id="certificate-name"
-                    placeholder="Enter certificate name">
+                    placeholder="Enter certificate name" required>
 
                 <label for="certificate-issuer">Issued By:</label>
                 <input type="text" id="certificate-issuer"
-                    placeholder="Enter organization name">
+                    placeholder="Enter organization name" required>
 
-                <label for="certificate-date">Date Received:</label>
-                <input type="date" id="certificate-date">
+                <label for="certificate-date">Issue Date:</label>
+                <input type="date" id="certificate-date" required>
 
-                <label for="certificate-file">Upload Certificate:</label>
+                <label for="certificate-expiry-date">Expiry Date:</label>
+                <input type="date" id="certificate-expiry-date">
+
+                <label for="certificate-credential-id">Credential ID:</label>
+                <input type="text" id="certificate-credential-id"
+                    placeholder="Enter credential ID">
+
+                <label for="certificate-tags">Tags (comma separated):</label>
+                <input type="text" id="certificate-tags"
+                    placeholder="e.g. training, safety">
+
+                <label for="certificate-file">Upload Certificate (max 10 MB):</label>
                 <input type="file" id="certificate-file"
-                    accept=".pdf,.jpg,.jpeg,.png">
+                    accept=".pdf,.png,.jpg,.jpeg,.doc,.docx,.txt" required>
 
-                <button type="submit">Add Certificate</button>
+                <button type="submit">Save Certificate</button>
+                <button type="button" id="cancel-certificate-edit" hidden>Cancel Edit</button>
 
             </form>
 
+            <p id="certificates-message" role="status" aria-live="polite"></p>
             <div id="certificate-list"></div>
 
         </section>
@@ -106,15 +147,19 @@
 
             <h3>Add a New Document</h3>
 
-            <form>
+            <form id="document-form">
 
                 <label for="document-name">Document Name:</label>
                 <input type="text" id="document-name"
-                    placeholder="Enter document name">
+                    placeholder="Enter document name" required>
+
+                <label for="document-description">Description:</label>
+                <textarea id="document-description" rows="3"
+                    placeholder="Add a short description"></textarea>
 
                 <label for="document-category">Document Category:</label>
 
-                <select id="document-category">
+                <select id="document-category" required>
                     <option value="">Select Category</option>
                     <option value="personal">Personal</option>
                     <option value="academic">Academic</option>
@@ -122,14 +167,20 @@
                     <option value="other">Other</option>
                 </select>
 
-                <label for="document-file">Upload Document:</label>
-                <input type="file" id="document-file"
-                    accept=".pdf,.doc,.docx,.jpg,.jpeg,.png">
+                <label for="document-tags">Tags (comma separated):</label>
+                <input type="text" id="document-tags"
+                    placeholder="e.g. passport, travel">
 
-                <button type="submit">Add Document</button>
+                <label for="document-file">Upload Document (max 10 MB):</label>
+                <input type="file" id="document-file"
+                    accept=".pdf,.png,.jpg,.jpeg,.doc,.docx,.txt" required>
+
+                <button type="submit">Save Document</button>
+                <button type="button" id="cancel-document-edit" hidden>Cancel Edit</button>
 
             </form>
 
+            <p id="documents-message" role="status" aria-live="polite"></p>
             <div id="document-list"></div>
 
         </section>
@@ -166,9 +217,11 @@
                     placeholder="Start writing your note here..."></textarea>
 
                 <button type="submit">Save Note</button>
+                <button type="button" id="cancel-note-edit" hidden>Cancel Edit</button>
 
             </form>
 
+            <p id="notes-message" role="status" aria-live="polite"></p>
             <div id="note-list"></div>
 
         </section>
@@ -192,6 +245,10 @@
                 <input type="url" id="link-url"
                     placeholder="https://example.com">
 
+                <label for="link-description">Description:</label>
+                <textarea id="link-description" rows="3"
+                    placeholder="Add a short description"></textarea>
+
                 <label for="link-category">Link Category:</label>
 
                 <select id="link-category">
@@ -203,35 +260,12 @@
                 </select>
 
                 <button type="submit">Save Link</button>
+                <button type="button" id="cancel-link-edit" hidden>Cancel Edit</button>
 
             </form>
 
+            <p id="links-message" role="status" aria-live="polite"></p>
             <div id="link-list"></div>
-
-        </section>
-
-
-        <!-- SEARCH SECTION -->
-        <section id="search">
-
-            <h2>Search My Archive</h2>
-            <p>Find your certificates, documents, notes and links.</p>
-
-            <form id="search-form">
-
-                <label for="archive-search">Search:</label>
-
-                <input
-                    type="search"
-                    id="archive-search"
-                    placeholder="Search by title, category, issuer or content..."
-                >
-
-                <button type="submit">Search</button>
-
-            </form>
-
-            <div id="search-results"></div>
 
         </section>
 
@@ -243,9 +277,9 @@
             <p>Keep a backup of your important archive data.</p>
 
             <h3>Export Your Archive</h3>
-            <p>Download all your saved notes, links and document details.</p>
+            <p>Download your records and file metadata as a JSON backup.</p>
 
-            <button type="button">Export Backup</button>
+            <button id="export-backup-button" type="button">Export Backup</button>
 
             <h3>Import Existing Backup</h3>
             <p>Restore your archive using a previously downloaded backup.</p>
@@ -253,7 +287,8 @@
             <label for="backup-file">Choose Backup File:</label>
             <input type="file" id="backup-file" accept=".json">
 
-            <button type="button">Import Backup</button>
+            <button id="import-backup-button" type="button">Import Backup</button>
+            <p id="backup-message" role="status" aria-live="polite"></p>
 
         </section>
 
@@ -271,7 +306,7 @@
 
 
     <!-- JAVASCRIPT -->
-    <script src="script.js"></script>
+    <script type="module" src="index-auth.js"></script>
 
 </body>
 </html>

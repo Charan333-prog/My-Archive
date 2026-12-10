@@ -1,0 +1,52 @@
+# Local environment settings and credentials
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.local
+*.secret
+*service-role*
+*service_role*
+*client-secret*
+*client_secret*
+credentials/
+secrets/
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Local database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Dependencies and generated output
+node_modules/
+dist/
+build/
+out/
+coverage/
+playwright-report/
+test-results/
+.cache/
+
+# Downloaded personal archive backups
+my-archive-*.json
+
+# Logs and temporary files
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+*.tmp
+*.bak
+*.swp
+*.swo
+*~
+
+# Operating system and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

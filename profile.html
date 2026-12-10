@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#234B3D">
+    <title>My Profile | My Archive</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header class="site-header">
+        <div>
+            <h1>MY ARCHIVE</h1>
+            <p>Your personal space for everything important.</p>
+        </div>
+    </header>
+
+    <main class="profile-main">
+        <section class="profile-card" aria-labelledby="profile-heading">
+            <div class="profile-identity">
+                <div class="profile-avatar" id="profile-avatar" aria-hidden="true">?</div>
+                <img class="profile-photo" id="profile-photo" alt="Profile photo" hidden>
+                <div>
+                    <h1 id="profile-heading">Your profile</h1>
+                    <p id="profile-name">Loading profile...</p>
+                </div>
+            </div>
+
+            <dl class="profile-details">
+                <div>
+                    <dt>Email</dt>
+                    <dd id="profile-email">Loading...</dd>
+                </div>
+                <div>
+                    <dt>Sign-in method</dt>
+                    <dd id="profile-provider">Loading...</dd>
+                </div>
+                <div>
+                    <dt>Member since</dt>
+                    <dd id="profile-created">Loading...</dd>
+                </div>
+            </dl>
+
+            <p class="profile-message" id="profile-message" role="status" aria-live="polite"></p>
+            <div class="profile-actions">
+                <a href="index.html">Back to archive</a>
+                <button id="sign-out-button" type="button" hidden>Sign out</button>
+            </div>
+        </section>
+    </main>
+
+    <script type="module" src="profile.js"></script>
+</body>
+
+</html>
